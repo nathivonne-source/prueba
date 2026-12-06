@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <!-- script de A-Frame -->
+  <script src="https://aframe.io/releases/1.0.4/aframe.min.js"></script>
+  <!-- script de AR.JS con soporte de marker + location -->
+  <script src="https://jeromeetienne.github.io/AR.js/aframe/build/aframe-ar.js"></script>
+</head>
+<body style="margin: 0px; overflow: hidden;">
+  <a-scene embedded arjs>
+
+    <!-- Carga del modelo 3D propio -->
+    <a-assets>
+      <a-asset-item id="Muñeco de nieve" src="Muñeco de nieve.glb"></a-asset-item>
+    </a-assets>
+
+    <!-- Marcador Hiro -->
+    <a-marker preset="hiro">
+      <a-entity
+        gltf-model="#Muñeco de nieve"
+        position="0 0 0"
+        rotation="90 180 0"
+        scale="0.10 0.10 0.10">
+      </a-entity>
+    </a-marker>
+
+    <!-- Cámara -->
+    <a-entity camera></a-entity>
+
+  </a-scene>
+</body>
+</html>
